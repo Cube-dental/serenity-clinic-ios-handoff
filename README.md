@@ -1,7 +1,10 @@
-# Serenity Clinic iOS — Mac↔PC Handoff
+# Serenity Clinic — Mac↔PC Handoff (`serenity-clinic-app-project`)
 
-Cross-machine handoff repo สำหรับ Serenity Clinic project. ใช้สำหรับโยน
-ไฟล์ที่ Mac (iOS dev) ทำเสร็จไปให้ PC ที่คลินิก (web dev) consume —
+Cross-machine handoff repo สำหรับ Serenity Clinic project — เปลี่ยนชื่อจาก
+`serenity-clinic-ios-handoff` (2026-05-13) ให้ตรงกับชื่อ local folder
+`serenity clinic app project`. URL เก่า 301-redirect มาที่นี่อัตโนมัติ.
+
+ใช้สำหรับโยนไฟล์ที่ Mac (iOS dev) ทำเสร็จไปให้ PC ที่คลินิก (web dev) consume —
 หรือกลับทาง.
 
 ## Why this repo exists
@@ -19,7 +22,7 @@ Mac (iOS Claude)                             PC (web Claude)
    migration → Claude writes SQL                                
                                             
 2. Claude pushes here                  ───►  3. PC pulls
-                                                 cd C:\Users\Yuthapong\claude serenity clinic\serenity-clinic-ios-handoff
+                                                 cd C:\Users\Yuthapong\claude serenity clinic\serenity-clinic-app-project
                                                  git pull
                                             
                                              4. PC copies the migration into the
@@ -38,6 +41,18 @@ Mac (iOS Claude)                             PC (web Claude)
 | Path | Purpose |
 |------|---------|
 | `supabase/migrations/` | SQL migration files for the Serenity Supabase project (`gtdgsasiufjgtcrnruiy`) |
+
+## Migration index
+
+| File | Applied prod | Notes |
+|------|--------------|-------|
+| `20260512180000_opd_cards_allow_multi_visit.sql` | ✅ 2026-05-12 | Drop `opd_cards_patient_date_unique` — supports multi-visit/day for aesthetic clinic. Verified via duplicate INSERT probe returning HTTP 201. |
+
+## URLs
+
+- Repo: https://github.com/Cube-dental/serenity-clinic-app-project
+- Raw file pattern: `https://raw.githubusercontent.com/Cube-dental/serenity-clinic-app-project/main/<path>`
+- Old name (`serenity-clinic-ios-handoff`) still redirects 301 → here
 
 ## Notes
 
